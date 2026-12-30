@@ -1,96 +1,37 @@
-# Finance-IA 💸
+# Finance
 
-Finance-IA é uma aplicação de gestão financeira desenvolvida durante a **FSW Week**. Esse projeto utiliza inteligência artificial para fornecer insights financeiros e ajudar usuários a gerenciar suas finanças de maneira mais eficaz.
+Controle financeiro pessoal, feito durante a Full Stack Week. Projeto de estudo, incompleto e sem manutenção.
 
-## 📚 Visão Geral do Projeto
+## O que faz
 
-Este projeto usa tecnologias modernas para criar uma aplicação de IA aplicada ao setor financeiro. Ele inclui funcionalidades como previsão de gastos, análise de fluxo de caixa, e categorização de despesas.
+- Entra com conta pelo [Clerk](https://clerk.com/).
+- Cadastra e edita transações: depósito, despesa ou investimento, com categoria e forma de pagamento.
+- Resume o mês com saldo, gráfico por tipo e gastos por categoria.
 
-## 🚀 Tecnologias Utilizadas
+## O que falta
 
-- **Next.js** para o frontend, proporcionando uma experiência de usuário interativa e responsiva.
-- **TypeScript** para tipagem estática, facilitando o desenvolvimento e a manutenção do código.
-- **Prisma** como ORM para interação eficiente com o banco de dados.
-- **IA** para análise de dados e previsão de despesas.
+- A página de assinatura existe, mas está vazia. Não há cobrança.
+- Não há recurso de inteligência artificial, apesar do nome original do projeto.
+- O resumo e a página de transações usam os dados de todos os usuários, sem filtrar por quem entrou. Corrija isso antes de usar com dados reais.
 
-## 📂 Estrutura do Projeto
+## Tecnologias
 
-- `app/` - Código principal do frontend e componentes.
-- `prisma/` - Configurações e esquemas de banco de dados.
-- `public/` - Arquivos estáticos, incluindo imagens e estilos.
+Next.js 14, TypeScript, Prisma, PostgreSQL, Clerk, Tailwind CSS, shadcn/ui, Recharts e Zod.
 
-## ⚙️ Configuração e Execução
+## Como rodar
 
-### Pré-requisitos
+Você precisa do Node.js, do Docker e de uma conta no Clerk. Crie um arquivo `.env` na raiz:
 
-- **Node.js** (v14+)
-- **NPM** ou **Yarn**
-
-### Instalação
-
-1. Clone o repositório:
+| Variável | Para que serve |
+| --- | --- |
+| `DATABASE_URL` | Conexão com o PostgreSQL; usuário, senha e banco estão no `docker-compose.yml` |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` e `CLERK_SECRET_KEY` | Chaves do Clerk |
 
 ```bash
-   git clone 
-   cd fullstackweek-financeai
-```
-
-Instale as dependências:
-
-``` bash
-
+docker compose up -d
 npm install
-# ou
-yarn install
-``` 
-
-Configure o banco de dados com Prisma:
-
-```bash
 npx prisma migrate dev
-```
-Inicie o servidor de desenvolvimento:
-
-```bash
 npm run dev
-# ou
-yarn dev
 ```
-Acesse o projeto em http://localhost:3000.
 
-📸 Demonstrações
-Tela Inicial
-[IMG]
-
-Previsão de Gastos
-[IMG]
-
-Análise de Fluxo de Caixa
-[IMG]
-
-🤖 Funcionalidades da IA
-A IA no Finance-IA ajuda a:
-
-Categorizar automaticamente despesas.
-Sugerir orçamentos personalizados.
-Analisar padrões de gastos para sugerir economias.
-
-🛠️ Personalização
-
-Para configurar variáveis de ambiente, crie um arquivo .env na raiz do projeto e adicione as seguintes variáveis:
-
-env
-
-DATABASE_URL="sua-url-do-banco-de-dados"
-API_KEY="sua-chave-de-api"
-
-📄 Licença
-Este projeto está sob a licença MIT.
-
-Desenvolvido durante a FSW Week.
-
-
-
-
-
-
+O site abre em `http://localhost:3000`.
